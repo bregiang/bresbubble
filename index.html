@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bresbubble | Brand Videos &amp; UGC</title>
+<meta name="description" content="Horizontal brand videos, UGC and voiceovers by Bre (@bresbubble). Contact: itsbresbubble@gmail.com">
+<meta property="og:title" content="bresbubble | Brand Videos &amp; UGC">
+<meta property="og:description" content="Horizontal brand videos, UGC and voiceovers by Bre.">
+<meta property="og:image" content="livuzzle-poster.jpg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a creator's reel, the videos do the talking, words stay small
+   IDEA a screening room: the film fills the wall, captions in her own white-and-yellow style
+   PICTURE her Livuzzle brand video, full width, playing on load
+   COLOUR deep berry-black ground, white ink, caption yellow #ffd23f, bubblegum pink #ff7eb3
+   TYPE Fredoka display + DM Sans text
+   LAYOUT laptop: slim nav, video edge to edge, project line under it; phone: same, stacked */
+:root{color-scheme:dark;--bg:#140a10;--ink:#fff3f8;--mute:#c9a9b9;--sun:#ffd23f;--pink:#ff7eb3;--card:#221219}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,"DM Sans",sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+a{color:inherit}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.y{color:var(--sun)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 16px Fredoka,sans-serif;text-decoration:none;border:2px solid var(--sun);background:var(--sun);color:#140a10;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:rgba(20,10,16,.88);backdrop-filter:blur(8px)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 20px;padding:12px max(5vw,16px)}
+.logo{font:700 22px Fredoka,sans-serif;text-decoration:none;display:flex;align-items:center;gap:8px}
+.logo i{width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff 0 18%,var(--pink) 19% 100%)}
+nav ul{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0;padding:0}
+nav ul a{text-decoration:none;font-weight:700;padding:10px 2px;display:inline-block}
+nav ul a:hover{color:var(--sun)}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><i></i>bresbubble</a>
+  <ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li><li><a href="https://www.instagram.com/bresbubble/">Instagram</a></li></ul>
+</div></nav>
+
+<style>
+.reel{position:relative;background:#000}
+.reel video{display:block;width:100%;aspect-ratio:16/9;max-height:calc(100svh - 120px);object-fit:cover;background:#000}
+.over{position:absolute;right:0;bottom:0;padding:clamp(12px,2vw,24px) max(3vw,12px);display:flex;justify-content:flex-end;pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ctl button{box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.over h1{font-size:clamp(26px,3.6vw,46px);text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.over p{margin:6px 0 0;font-weight:500;color:#fff;opacity:.9}
+.over .ctl{display:flex;gap:10px;pointer-events:auto}
+.ctl button{min-height:44px;padding:0 18px;border-radius:999px;border:0;background:rgba(255,255,255,.92);color:#140a10;font:600 15px Fredoka,sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.ctl button.on{background:var(--sun)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 28px;padding:16px max(5vw,16px);border-bottom:1px solid #2e1a24;color:var(--mute);font-size:15px}
+.meta b{color:var(--ink);font-weight:700}
+@media(max-width:600px){.over{position:static;background:var(--bg);justify-content:flex-start;padding:12px 16px 0}.ctl button{background:#fff}}
+</style>
+<header class="reel" id="top">
+  <video id="hero" src="livuzzle.mp4" poster="livuzzle-poster.jpg" autoplay muted loop playsinline preload="auto" aria-label="Livuzzle brand video by bresbubble"></video>
+  <div class="over">
+    <h1 class="sr">bresbubble brand video portfolio</h1>
+    <div class="ctl"><button type="button" id="snd" aria-pressed="false">▶ Sound on</button><button type="button" id="pp" aria-pressed="false">Pause</button></div>
+  </div>
+</header>
+<div class="meta"><span>Now playing: <b>Livuzzle</b></span><span>Brand video</span><span>0:49</span><span>Filmed &amp; edited by Bre</span></div>
+
+<style>
+.work h2,.about h2{font-size:clamp(30px,4vw,44px);margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));gap:24px}
+.vc{background:none;border:0;padding:0;text-align:left;color:var(--ink);cursor:pointer;font:inherit}
+.th{display:block;position:relative;border-radius:18px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.th img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.vc:hover .th img{transform:scale(1.03)}
+.th .pl{position:absolute;left:50%;top:50%;width:60px;height:60px;margin:-30px;border-radius:50%;background:rgba(255,255,255,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6l9 6-9 6z' fill='%23140a10'/%3E%3C/svg%3E") center/26px no-repeat}
+.th .len{position:absolute;right:12px;bottom:12px;background:rgba(0,0,0,.65);color:#fff;font-size:13px;padding:2px 9px;border-radius:999px}
+.vc h3{font-size:21px;margin:14px 2px 2px}
+.vc span.m{display:block;margin:0 2px;color:var(--mute);font-size:15px}
+.soon{border:2px dashed #3a2330;border-radius:18px;aspect-ratio:16/9;display:grid;place-items:center;color:var(--mute);font:600 17px Fredoka,sans-serif;text-align:center;padding:16px}
+</style>
+<section class="band work" id="work"><div class="wrap">
+  <h2>Brand work</h2>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.about{background:var(--card)}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:center}
+.about p{font-size:17px;margin:0 0 14px;max-width:34em}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0}
+.chips li{border:2px solid var(--pink);border-radius:999px;padding:8px 16px;font:600 16px Fredoka,sans-serif}
+@media(max-width:760px){.about .wrap{grid-template-columns:minmax(0,1fr);gap:24px}}
+</style>
+<section class="band about" id="about"><div class="wrap">
+  <div><h2>Hi, I'm Bre</h2><p>I'm the creator behind <strong>@bresbubble</strong>. I film and edit horizontal brand videos with real moments, warm voiceovers and captions that keep people watching.</p></div>
+  <ul class="chips"><li>Brand videos</li><li>Voiceovers</li><li>Product stories</li><li>Captions &amp; editing</li><li>Lifestyle b-roll</li></ul>
+</div></section>
+
+<style>
+.contact .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px}
+.contact h2{font-size:clamp(32px,4.6vw,54px)}
+.contact p{margin:8px 0 0;color:var(--mute)}
+.ways{display:grid;gap:14px;width:min(100%,460px)}
+.way{background:var(--card);border-radius:20px;padding:18px 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 16px}
+.way .lbl{grid-column:1;font-size:14px;color:var(--mute)}
+.way .val{grid-column:1;font:600 19px Fredoka,sans-serif;text-decoration:none;overflow-wrap:anywhere}
+.way .btn{grid-column:2;grid-row:1/3;min-height:44px;padding:0 18px;font-size:15px}
+.btn.alt{background:transparent;color:var(--sun)}
+@media(max-width:460px){.way{grid-template-columns:minmax(0,1fr)}.way .btn{grid-column:1;grid-row:auto;justify-self:start;margin-top:8px}}
+.ig{display:inline-flex;align-items:center;gap:6px}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mute);text-align:center;border-top:1px solid #2e1a24}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <div><h2>Let's make your <span class="y">next video</span></h2><p>Reach out by email or Instagram and tell me about your brand.</p></div>
+  <div class="ways">
+    <div class="way"><span class="lbl">Email</span><a class="val" href="mailto:itsbresbubble@gmail.com">itsbresbubble@gmail.com</a><button type="button" class="btn" id="cp">Copy email</button></div>
+    <div class="way"><span class="lbl">Instagram</span><a class="val" href="https://www.instagram.com/bresbubble/">@bresbubble</a><a class="btn alt" href="https://www.instagram.com/bresbubble/">Visit Instagram</a></div>
+  </div>
+</div></section>
+<footer>© 2026 bresbubble · itsbresbubble@gmail.com · <a href="https://www.instagram.com/bresbubble/">@bresbubble</a></footer>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:rgba(10,4,8,.92);display:none;place-items:center;padding:16px}
+.lb.on{display:grid}
+.lb .in{width:min(1100px,100%)}
+.lb video{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;display:block}
+.lb .row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
+.lb button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 15px Fredoka,sans-serif;cursor:pointer}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Video player"><div class="in" id="lbin"></div></div>
+
+<script>
+{
+const VIDEOS=[
+  {t:"Livuzzle",type:"Brand video",len:"0:49",src:"livuzzle.mp4",poster:"livuzzle-poster.jpg"}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const grid=document.getElementById("grid");
+grid.innerHTML=VIDEOS.map((v,i)=>`<button type="button" class="vc" data-i="${i}"><span class="th"><img src="${esc(v.poster)}" alt="" loading="lazy"><span class="pl"></span><span class="len">${esc(v.len)}</span></span><h3>${esc(v.t)}</h3><span class="m">${esc(v.type)}</span></button>`).join("")+(VIDEOS.length<3?`<div class="soon">More brand videos coming soon</div>`:"");
+const hero=document.getElementById("hero"),snd=document.getElementById("snd"),pp=document.getElementById("pp");
+snd.addEventListener("click",()=>{hero.muted=!hero.muted;if(!hero.muted){hero.play().catch(()=>{})}snd.textContent=hero.muted?"▶ Sound on":"Sound off";snd.classList.toggle("on",!hero.muted);snd.setAttribute("aria-pressed",String(!hero.muted))});
+pp.addEventListener("click",()=>{if(hero.paused){hero.play().catch(()=>{});pp.textContent="Pause"}else{hero.pause();pp.textContent="Play"}pp.setAttribute("aria-pressed",String(hero.paused))});
+if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){hero.pause();pp.textContent="Play"}
+const cp=document.getElementById("cp");
+cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("itsbresbubble@gmail.com");cp.textContent="Copied!"}catch(e){cp.textContent="Select the email above"}setTimeout(()=>{cp.textContent="Copy email"},2000)});
+const lb=document.getElementById("lb"),lbin=document.getElementById("lbin");
+function openV(i){const v=VIDEOS[i];hero.pause();pp.textContent="Play";
+  lbin.innerHTML=`<video src="${esc(v.src)}" poster="${esc(v.poster)}" controls autoplay playsinline></video><div class="row"><div><b>${esc(v.t)}</b> <span style="color:var(--mute)">· ${esc(v.type)} · ${esc(v.len)}</span></div><button type="button" id="lbx">Close</button></div>`;
+  lb.classList.add("on");document.getElementById("lbx").focus()}
+function closeV(){lb.classList.remove("on");lbin.innerHTML=""}
+grid.addEventListener("click",e=>{const b=e.target.closest(".vc");if(b)openV(+b.dataset.i)});
+lb.addEventListener("click",e=>{if(e.target===lb||e.target.id==="lbx")closeV()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&lb.classList.contains("on"))closeV()});
+}
+</script>
+</body>
+</html>
