@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>bresbubble | Brand Videos &amp; UGC</title>
-<meta name="description" content="Horizontal brand videos, UGC and voiceovers by Bre (@bresbubble). Contact: itsbresbubble@gmail.com">
+<meta name="description" content="Brand videos, travel stories and voiceovers by Bre (@bresbubble). Contact: itsbresbubble@gmail.com">
 <meta property="og:title" content="bresbubble | Brand Videos &amp; UGC">
 <meta property="og:description" content="Horizontal brand videos, UGC and voiceovers by Bre.">
 <meta property="og:image" content="livuzzle-poster.jpg">
@@ -45,7 +45,7 @@ nav ul a:hover{color:var(--sun)}
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#top"><i></i>bresbubble</a>
-  <ul><li><a href="#work">Work</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li><li><a href="https://www.instagram.com/bresbubble/">Instagram</a></li></ul>
+  <ul><li><a href="#work">Work</a></li><li><a href="#stories">Stories</a></li><li><a href="#travel">Travel</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li><li><a href="https://www.instagram.com/bresbubble/">Instagram</a></li></ul>
 </div></nav>
 
 <style>
@@ -88,6 +88,22 @@ nav ul a:hover{color:var(--sun)}
 <section class="band work" id="work"><div class="wrap">
   <h2>Brand work</h2>
   <div class="grid" id="grid"></div>
+</div></section>
+
+<style>
+.tinted{background:var(--card)}
+.intro{margin:-8px 0 22px;color:var(--mute);font-size:17px;max-width:40em}
+</style>
+<section class="band work tinted" id="stories"><div class="wrap">
+  <h2>Storytelling</h2>
+  <p class="intro">Personal stories about family, culture and the small moments that mean the most.</p>
+  <div class="grid" id="story-grid"></div>
+</div></section>
+
+<section class="band work" id="travel"><div class="wrap">
+  <h2>Travel</h2>
+  <p class="intro">The places I explore and the moments I want to remember.</p>
+  <div class="grid" id="travel-grid"></div>
 </div></section>
 
 <style>
@@ -142,9 +158,19 @@ const VIDEOS=[
   {t:"Livuzzle",type:"Brand video",len:"0:49",src:"livuzzle.mp4",poster:"livuzzle-poster.jpg"},
   {t:"Venti Apparel",type:"Brand video",len:"0:24",src:"venti-apparel_1.mp4",poster:"venti-apparel-poster_1.jpg"}
 ];
+const STORIES=[
+  {t:"Their Way of Saying I Love You",type:"Storytelling · Family",len:"0:43",src:"family-story.mp4",poster:"family-story-poster.jpg"}
+];
+const TRAVEL=[
+  {t:"SLC Isn't Boring EP 1",type:"Travel · Grand America Hotel",len:"0:25",src:"grand-america.mp4",poster:"slc-ep1-poster.jpg"}
+];
 const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
-const grid=document.getElementById("grid");
-grid.innerHTML=VIDEOS.map((v,i)=>`<button type="button" class="vc" data-i="${i}"><span class="th"><img src="${esc(v.poster)}" alt="" loading="lazy"><span class="pl"></span><span class="len">${esc(v.len)}</span></span><h3>${esc(v.t)}</h3><span class="m">${esc(v.type)}</span></button>`).join("")+(VIDEOS.length<3?`<div class="soon">More brand videos coming soon</div>`:"");
+const LISTS={brand:VIDEOS,story:STORIES,travel:TRAVEL};
+const card=(v,i,list)=>`<button type="button" class="vc" data-list="${list}" data-i="${i}"><span class="th"><img src="${esc(v.poster)}" alt="" loading="lazy"><span class="pl"></span><span class="len">${esc(v.len)}</span></span><h3>${esc(v.t)}</h3><span class="m">${esc(v.type)}</span></button>`;
+const grid=document.getElementById("grid"),storyGrid=document.getElementById("story-grid"),travelGrid=document.getElementById("travel-grid");
+grid.innerHTML=VIDEOS.map((v,i)=>card(v,i,"brand")).join("")+(VIDEOS.length<3?`<div class="soon">More brand videos coming soon</div>`:"");
+storyGrid.innerHTML=STORIES.map((v,i)=>card(v,i,"story")).join("")+(STORIES.length<3?`<div class="soon">More stories coming soon</div>`:"");
+travelGrid.innerHTML=TRAVEL.map((v,i)=>card(v,i,"travel")).join("")+(TRAVEL.length<3?`<div class="soon">More travel coming soon</div>`:"");
 const hero=document.getElementById("hero"),snd=document.getElementById("snd"),pp=document.getElementById("pp");
 snd.addEventListener("click",()=>{hero.muted=!hero.muted;if(!hero.muted){hero.play().catch(()=>{})}snd.textContent=hero.muted?"▶ Sound on":"Sound off";snd.classList.toggle("on",!hero.muted);snd.setAttribute("aria-pressed",String(!hero.muted))});
 pp.addEventListener("click",()=>{if(hero.paused){hero.play().catch(()=>{});pp.textContent="Pause"}else{hero.pause();pp.textContent="Play"}pp.setAttribute("aria-pressed",String(hero.paused))});
@@ -152,11 +178,11 @@ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){hero.pause();p
 const cp=document.getElementById("cp");
 cp.addEventListener("click",async()=>{try{await navigator.clipboard.writeText("itsbresbubble@gmail.com");cp.textContent="Copied!"}catch(e){cp.textContent="Select the email above"}setTimeout(()=>{cp.textContent="Copy email"},2000)});
 const lb=document.getElementById("lb"),lbin=document.getElementById("lbin");
-function openV(i){const v=VIDEOS[i];hero.pause();pp.textContent="Play";
+function openV(list,i){const v=LISTS[list][i];hero.pause();pp.textContent="Play";
   lbin.innerHTML=`<video src="${esc(v.src)}" poster="${esc(v.poster)}" controls autoplay playsinline></video><div class="row"><div><b>${esc(v.t)}</b> <span style="color:var(--mute)">· ${esc(v.type)} · ${esc(v.len)}</span></div><button type="button" id="lbx">Close</button></div>`;
   lb.classList.add("on");document.getElementById("lbx").focus()}
 function closeV(){lb.classList.remove("on");lbin.innerHTML=""}
-grid.addEventListener("click",e=>{const b=e.target.closest(".vc");if(b)openV(+b.dataset.i)});
+for(const g of [grid,storyGrid,travelGrid]){g.addEventListener("click",e=>{const b=e.target.closest(".vc");if(b)openV(b.dataset.list,+b.dataset.i)})}
 lb.addEventListener("click",e=>{if(e.target===lb||e.target.id==="lbx")closeV()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&lb.classList.contains("on"))closeV()});
 }
